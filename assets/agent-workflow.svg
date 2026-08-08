@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 1500 940" role="img" aria-labelledby="title desc">
+  <title id="title">Atlas multi-agent research workflow</title>
+  <desc id="desc">A research question passes through the Scout search agent, Sift reader agent, Quill writer chain, and Lens critic chain to produce four result views.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e0d"/>
+      <stop offset="1" stop-color="#121714"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="0" r="70%">
+      <stop offset="0" stop-color="#79a7ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#79a7ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".3"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L10 5L0 10Z" fill="#68726b"/>
+    </marker>
+    <style>
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .mono { font-family: Consolas, 'Courier New', monospace; }
+      .title { fill: #f1f2ec; font-size: 31px; font-weight: 700; }
+      .subtitle { fill: #939a91; font-size: 14px; }
+      .step { fill: #747b73; font-size: 10px; letter-spacing: 2px; }
+      .name { fill: #f1f2ec; font-size: 21px; font-weight: 700; }
+      .role { fill: #a5aaa3; font-size: 12px; }
+      .body { fill: #8f968e; font-size: 11px; }
+      .label { fill: #c2c6c0; font-size: 11px; font-weight: 700; }
+      .flow { fill: #7e867e; font-size: 10px; }
+      .card { fill: #151917; stroke: #f1f2ec; stroke-opacity: .11; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="940" rx="28" fill="url(#background)"/>
+  <rect width="1500" height="940" rx="28" fill="url(#topGlow)"/>
+
+  <g class="sans">
+    <text x="750" y="66" text-anchor="middle" class="step">END-TO-END ORCHESTRATION</text>
+    <text x="750" y="108" text-anchor="middle" class="title">How the agents collaborate</text>
+    <text x="750" y="137" text-anchor="middle" class="subtitle">Each stage enriches the shared research state before handing it to the next specialist.</text>
+
+    <!-- Input -->
+    <g filter="url(#shadow)">
+      <rect x="555" y="174" width="390" height="88" rx="18" fill="#18211f" stroke="#79a7ff" stroke-opacity=".45"/>
+      <circle cx="602" cy="218" r="23" fill="#79a7ff" fill-opacity=".14"/>
+      <text x="602" y="225" text-anchor="middle" fill="#79a7ff" font-size="23">?</text>
+      <text x="640" y="209" class="step">USER INPUT</text>
+      <text x="640" y="234" class="name" font-size="18">Research question</text>
+    </g>
+
+    <path d="M750 262V311" stroke="#68726b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="770" y="289" class="flow">topic</text>
+
+    <!-- Main pipeline -->
+    <g>
+      <rect x="70" y="294" width="645" height="25" rx="12" fill="#5fc9d7" fill-opacity=".08" stroke="#5fc9d7" stroke-opacity=".22"/>
+      <text x="392" y="311" text-anchor="middle" fill="#73cbd6" font-size="10" font-weight="700" letter-spacing="2">2 AUTONOMOUS AGENTS · USE EXTERNAL TOOLS</text>
+      <rect x="780" y="294" width="645" height="25" rx="12" fill="#e5a34f" fill-opacity=".08" stroke="#e5a34f" stroke-opacity=".22"/>
+      <text x="1102" y="311" text-anchor="middle" fill="#e5a34f" font-size="10" font-weight="700" letter-spacing="2">2 PROCESSING CHAINS · TRANSFORM AND REVIEW</text>
+    </g>
+
+    <g transform="translate(70 328)" filter="url(#shadow)">
+      <rect width="290" height="238" rx="18" class="card"/>
+      <rect width="290" height="5" rx="3" fill="#5fc9d7"/>
+      <rect x="22" y="24" width="48" height="48" rx="13" fill="#5fc9d7" fill-opacity=".12"/>
+      <text x="46" y="56" text-anchor="middle" fill="#5fc9d7" font-size="25">⌕</text>
+      <text x="92" y="40" class="step">STEP 01 · AGENT</text>
+      <text x="92" y="65" class="name">Scout</text>
+      <text x="22" y="105" class="role">WEB RESEARCH SPECIALIST</text>
+      <text x="22" y="132" class="body">Searches for recent, reliable</text>
+      <text x="22" y="149" class="body">information about the topic.</text>
+      <rect x="22" y="174" width="246" height="42" rx="9" fill="#5fc9d7" fill-opacity=".08" stroke="#5fc9d7" stroke-opacity=".2"/>
+      <text x="38" y="191" fill="#5fc9d7" font-size="9" letter-spacing="1">TOOL</text>
+      <text x="38" y="207" class="label">Tavily web search</text>
+    </g>
+
+    <path d="M360 447H421" stroke="#68726b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="390" y="431" text-anchor="middle" class="flow">titles · URLs</text>
+    <text x="390" y="443" text-anchor="middle" class="flow">snippets</text>
+
+    <g transform="translate(425 328)" filter="url(#shadow)">
+      <rect width="290" height="238" rx="18" class="card"/>
+      <rect width="290" height="5" rx="3" fill="#a890ff"/>
+      <rect x="22" y="24" width="48" height="48" rx="13" fill="#a890ff" fill-opacity=".12"/>
+      <text x="46" y="56" text-anchor="middle" fill="#a890ff" font-size="22">▤</text>
+      <text x="92" y="40" class="step">STEP 02 · AGENT</text>
+      <text x="92" y="65" class="name">Sift</text>
+      <text x="22" y="105" class="role">WEBPAGE READER</text>
+      <text x="22" y="132" class="body">Selects a relevant URL and</text>
+      <text x="22" y="149" class="body">extracts clean source context.</text>
+      <rect x="22" y="174" width="246" height="42" rx="9" fill="#a890ff" fill-opacity=".08" stroke="#a890ff" stroke-opacity=".2"/>
+      <text x="38" y="191" fill="#a890ff" font-size="9" letter-spacing="1">TOOL</text>
+      <text x="38" y="207" class="label">Multi-strategy URL scraper</text>
+    </g>
+
+    <path d="M715 447H776" stroke="#68726b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="745" y="431" text-anchor="middle" class="flow">search +</text>
+    <text x="745" y="443" text-anchor="middle" class="flow">source text</text>
+
+    <g transform="translate(780 328)" filter="url(#shadow)">
+      <rect width="290" height="238" rx="18" class="card"/>
+      <rect width="290" height="5" rx="3" fill="#e5a34f"/>
+      <rect x="22" y="24" width="48" height="48" rx="13" fill="#e5a34f" fill-opacity=".12"/>
+      <text x="46" y="56" text-anchor="middle" fill="#e5a34f" font-size="23">✎</text>
+      <text x="92" y="40" class="step">STEP 03 · CHAIN</text>
+      <text x="92" y="65" class="name">Quill</text>
+      <text x="22" y="105" class="role">RESEARCH WRITER</text>
+      <text x="22" y="132" class="body">Combines all collected evidence</text>
+      <text x="22" y="149" class="body">into a structured final report.</text>
+      <rect x="22" y="174" width="246" height="42" rx="9" fill="#e5a34f" fill-opacity=".08" stroke="#e5a34f" stroke-opacity=".2"/>
+      <text x="38" y="191" fill="#e5a34f" font-size="9" letter-spacing="1">OUTPUT</text>
+      <text x="38" y="207" class="label">Introduction · Findings · Sources</text>
+    </g>
+
+    <path d="M1070 447H1131" stroke="#68726b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="1100" y="437" text-anchor="middle" class="flow">report</text>
+
+    <g transform="translate(1135 328)" filter="url(#shadow)">
+      <rect width="290" height="238" rx="18" class="card"/>
+      <rect width="290" height="5" rx="3" fill="#ef809c"/>
+      <rect x="22" y="24" width="48" height="48" rx="13" fill="#ef809c" fill-opacity=".12"/>
+      <text x="46" y="56" text-anchor="middle" fill="#ef809c" font-size="23">◇</text>
+      <text x="92" y="40" class="step">STEP 04 · CHAIN</text>
+      <text x="92" y="65" class="name">Lens</text>
+      <text x="22" y="105" class="role">STRICT REVIEWER</text>
+      <text x="22" y="132" class="body">Evaluates quality, strengths,</text>
+      <text x="22" y="149" class="body">gaps, and areas to improve.</text>
+      <rect x="22" y="174" width="246" height="42" rx="9" fill="#ef809c" fill-opacity=".08" stroke="#ef809c" stroke-opacity=".2"/>
+      <text x="38" y="191" fill="#ef809c" font-size="9" letter-spacing="1">OUTPUT</text>
+      <text x="38" y="207" class="label">Score · Critique · Verdict</text>
+    </g>
+
+    <!-- Shared state -->
+    <path d="M215 566V619H1280V566" fill="none" stroke="#68726b" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <rect x="566" y="597" width="368" height="46" rx="23" fill="#1a201c" stroke="#f1f2ec" stroke-opacity=".12"/>
+    <text x="750" y="616" text-anchor="middle" class="step">SHARED PIPELINE STATE</text>
+    <text x="750" y="633" text-anchor="middle" class="flow">Each completed stage adds its output to the result dictionary</text>
+
+    <path d="M750 643V690" stroke="#68726b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Results -->
+    <g filter="url(#shadow)">
+      <rect x="148" y="710" width="1204" height="155" rx="20" fill="#151917" stroke="#79a7ff" stroke-opacity=".28"/>
+      <text x="750" y="745" text-anchor="middle" class="step">FINAL RESEARCH WORKSPACE</text>
+
+      <g transform="translate(178 768)">
+        <rect width="270" height="66" rx="12" fill="#5fc9d7" fill-opacity=".08" stroke="#5fc9d7" stroke-opacity=".2"/>
+        <text x="18" y="27" fill="#5fc9d7" font-size="10" letter-spacing="1">SCOUT</text>
+        <text x="18" y="49" class="label">Search findings</text>
+      </g>
+      <g transform="translate(469 768)">
+        <rect width="270" height="66" rx="12" fill="#a890ff" fill-opacity=".08" stroke="#a890ff" stroke-opacity=".2"/>
+        <text x="18" y="27" fill="#a890ff" font-size="10" letter-spacing="1">SIFT</text>
+        <text x="18" y="49" class="label">Source notes</text>
+      </g>
+      <g transform="translate(760 768)">
+        <rect width="270" height="66" rx="12" fill="#e5a34f" fill-opacity=".08" stroke="#e5a34f" stroke-opacity=".2"/>
+        <text x="18" y="27" fill="#e5a34f" font-size="10" letter-spacing="1">QUILL</text>
+        <text x="18" y="49" class="label">Final report</text>
+      </g>
+      <g transform="translate(1051 768)">
+        <rect width="270" height="66" rx="12" fill="#ef809c" fill-opacity=".08" stroke="#ef809c" stroke-opacity=".2"/>
+        <text x="18" y="27" fill="#ef809c" font-size="10" letter-spacing="1">LENS</text>
+        <text x="18" y="49" class="label">Quality review</text>
+      </g>
+    </g>
+
+    <text x="750" y="908" text-anchor="middle" fill="#656c65" font-size="10" letter-spacing="1">ATLAS · LANGCHAIN ORCHESTRATION · SEQUENTIAL PIPELINE</text>
+  </g>
+</svg>
